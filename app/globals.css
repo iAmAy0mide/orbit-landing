@@ -1,26 +1,132 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  /* ── Primary: Violet ─────────────────────────── */
+  --color-primary:        #7C3AED;
+  --color-primary-subtle: #F5F3FF;
+  --color-primary-bold:   #5B21B6;
+  --color-primary-text:   #4C1D95;
+  --color-primary-glow:   rgba(124, 58, 237, 0.18);
+
+  /* ── Secondary: Grey ─────────────────────────── */
+  --color-secondary:        #6B7280;
+  --color-secondary-subtle: #F8F7FF;
+  --color-secondary-bold:   #0D0A1A;
+  --color-secondary-border: #E8E4F0;
+
+  /* ── Dark hero surface ───────────────────────── */
+  --color-dark:         #0D0A1A;
+  --color-dark-raised:  #16112B;
+  --color-dark-border:  rgba(255,255,255,0.08);
+  --color-dark-muted:   rgba(255,255,255,0.5);
+
+  /* ── Surface ─────────────────────────────────── */
+  --color-surface:        #FFFFFF;
+  --color-surface-raised: #F8F7FF;
+
+  /* ── Accent ──────────────────────────────────── */
+  --color-accent:        rgba(124, 58, 237, 0.06);
+  --color-accent-subtle: #F5F3FF;
+
+  /* ── Semantic ────────────────────────────────── */
+  --color-success:        #16A34A;
+  --color-success-subtle: #DCFCE7;
+  --color-warning:        #D97706;
+  --color-warning-subtle: #FEF3C7;
+  --color-danger:         #DC2626;
+  --color-danger-subtle:  #FEE2E2;
+
+  /* ── Typography ──────────────────────────────── */
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* ── Radius ──────────────────────────────────── */
+  --radius-sm:   0.25rem;
+  --radius-md:   0.5rem;
+  --radius-lg:   0.875rem;
+  --radius-xl:   1.25rem;
+  --radius-2xl:  1.75rem;
+  --radius-full: 9999px;
+
+  /* ── Shadows ─────────────────────────────────── */
+  --shadow-card:    0 1px 2px rgba(13,10,26,0.04), 0 4px 16px rgba(13,10,26,0.06);
+  --shadow-hover:   0 4px 24px rgba(124,58,237,0.12), 0 1px 4px rgba(13,10,26,0.08);
+  --shadow-glow:    0 0 0 1px rgba(124,58,237,0.2), 0 8px 40px rgba(124,58,237,0.18);
+  --shadow-feature: 0 2px 8px rgba(13,10,26,0.06), 0 16px 48px rgba(13,10,26,0.08);
+
+  /* ── Layout ──────────────────────────────────── */
+  --max-w-content: 1120px;
+  --max-w-prose:    680px;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+/* ── Reset ───────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-surface-raised);
+  color: var(--color-secondary-bold);
+  font-family: var(--font-sans);
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* ── Gradient text utility ───────────────────────── */
+.text-gradient {
+  background: linear-gradient(135deg, #7C3AED 0%, #A78BFA 60%, #C4B5FD 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Scroll reveal ───────────────────────────────── */
+/* Default: visible. JS adds .will-animate before observer fires,
+   then .visible when element enters viewport. Hero elements
+   never get .will-animate so they're always shown. */
+.reveal {
+  transition: opacity 0.6s cubic-bezier(0.16,1,0.3,1), transform 0.6s cubic-bezier(0.16,1,0.3,1);
+}
+.reveal.will-animate {
+  opacity: 0;
+  transform: translateY(24px);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+
+/* ── Float animation (hero card) ─────────────────── */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-8px); }
+}
+.animate-float { animation: float 5s ease-in-out infinite; }
+
+/* ── Marquee ─────────────────────────────────────── */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+.animate-marquee { animation: marquee 28s linear infinite; }
+
+/* ── Gradient orb ────────────────────────────────── */
+.orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(80px);
+  pointer-events: none;
 }
